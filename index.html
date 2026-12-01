@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seminário - Biologia Molecular</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- EN-TÊTE POUR LA CAPA (Com logos) -->
+    <header class="site-header capa-header" id="header-capa">
+        <img src="img/logo-ufpa.png" alt="Logo UFPA" class="logo-icon">
+        <div class="institutional-heading">
+            <span class="institution-university">UNIVERSIDADE FEDERAL DO PARÁ</span>
+            <span class="institution-institute">Instituto de Ciências Biológicas</span>
+            <span class="institution-program">Pós-Graduação em Genética e Biologia Molecular</span>
+        </div>
+        <img src="img/logo-ppgbm.png" alt="PPGBM" class="logo-icon">
+    </header>
+
+    <!-- EN-TÊTE POUR LES AUTRES SLIDES (Menu 4 boutons) -->
+    <header class="site-header content-header" id="header-content">
+        <nav class="main-nav">
+            <button id="nav-btn-intro" class="nav-btn" onclick="changeSlide('slide-intro')">Introdução</button>
+            <button id="nav-btn-prob" class="nav-btn" onclick="changeSlide('slide-prob')">Problemática</button>
+            <button id="nav-btn-res" class="nav-btn" onclick="changeSlide('slide-colega1')">Resultados</button>
+            <button id="nav-btn-disc" class="nav-btn" onclick="changeSlide('slide-res8')">Discussão</button>
+        </nav>
+    </header>
+
+    <!-- SLIDE 1 : CAPA -->
+    <section id="capa" class="slide active">
+        <div class="hero-background"></div>
+        <div class="capa-content">
+            <p class="subtitle">SEMINÁRIO DE BIOLOGIA MOLECULAR</p>
+            <h1>Single-cell and isoform-specific<br>translational profiling<br>of the mouse brain</h1>
+            <p class="cover-reference">Sison et al. | Nature | 2026</p>
+            <div class="action-buttons">
+                <div class="cover-students"><span>DISCENTES</span><div>Bruna Oliveira · Pedro Lucas · Meylriade Huxley</div></div>
+                <div class="cover-teacher"><strong>Docente:</strong> Prof. Dr. Leandro Magalhães</div>
+            </div>
+            <p class="cover-place">BELÉM – PA · 2026</p>
+        </div>
+    </section>
+
+    <!-- Introdução: diversidade celular -->
+    <section id="slide-intro" class="slide intro-group">
+        <h2 class="slide-title">Diversidade celular e regulação pós-transcricional no cérebro</h2>
+        <div class="intro-body">
+            <div class="intro-top">
+                <img class="brain-watermark" src="img/cerebro.png" alt="" aria-hidden="true">
+                <p><strong>Cérebro:</strong> elevada diversidade celular e complexidade da regulação pós-transcricional.</p>
+            </div>
+            <div class="intro-bottom">
+                <div class="intro-stats">
+                    <div class="intro-circles"><div><strong class="stat-circle mouse">63%</strong><span>Camundongos</span></div><div><strong class="stat-circle human">95%</strong><span>Humanos</span></div></div>
+                    <p>Genes sujeitos ao splicing alternativo</p>
+                    <span class="intro-source">Fonte: Sison et al. (2026), refs. 20–21.</span>
+                </div>
+                <div class="intro-flow"><span class="intro-link-arrow" aria-hidden="true">↓</span><h3>Splicing alternativo</h3><div>Gene</div><span>↓</span><div>Múltiplas isoformas</div><span>↓</span><div>Especificidade do tipo celular</div></div>
+            </div>
+        </div>
+    </section>
+    <!-- Problemática -->
+    <section id="slide-prob" class="slide intro-group">
+        <h2 class="slide-title">Problemática</h2>
+        <div class="intro-problem">
+            <div><div class="intro-equation"><span>Quantidade<br>de mRNA</span><b>≠</b><span>Quantidade de<br>proteína sintetizada</span></div>
+                <h3>Por quê?</h3><ul><li>Armazenamento citoplasmático.</li><li>Degradação do mRNA.</li><li>Regulação por microRNAs e proteínas de ligação ao RNA.</li><li>Tradução localizada em axônios e dendritos, dependente de estímulos.</li></ul>
+            </div>
+            <div><h3>Limitações das técnicas tradicionais</h3><table class="intro-table"><thead><tr><th>scRNA-seq tradicional</th><th>Ribo-seq tradicional</th></tr></thead><tbody><tr><td>Abundância de RNA, não a tradução.</td><td>Requer maior quantidade de material biológico.</td></tr><tr><td colspan="2">Resolução limitada de isoformas em abordagens convencionais de leitura curta.</td></tr></tbody></table></div>
+        </div>
+    </section>
+    <!-- Objetivo e abordagem -->
+    <section id="slide-obj" class="slide intro-group">
+        <div class="intro-objective"><div class="objective-left"><h2 class="slide-title">Objetivo e abordagem</h2><div class="objective-copy"><h3>Objetivo</h3><p>Mapear a tradução de isoformas no cérebro de camundongos, com resolução unicelular, e caracterizar sua variação entre diferentes tipos celulares.</p><hr><h3>Abordagem metodológica</h3><p>Combinação do Ribo-STAMP com o sequenciamento de RNA de leituras curtas e longas em células individuais, permitindo investigar a atividade traducional de isoformas específicas.</p></div></div><figure><img src="img/ribostamp.png" alt="Esquema Ribo-STAMP: edição C para U por APOBEC1, sequenciamento e quantificação das edições"><figcaption class="intro-source">Fonte: Sison et al. (2026) — Fig. 1a.</figcaption></figure></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PARTIE 3 : VOS SLIDES (Menu "Resultados" et "Discussão")  -->
+    <!-- ========================================================= -->
+
+    <!-- Slide 1 (Partie 3) -->
+    <section id="slide-colega1" class="slide colega "><h2 class="slide-title">Ribo-STAMP e EPR (edits per read)</h2><div class="colega-pair"><figure><img src="img/colega_fig1b.png" alt="Figura 1b"><figcaption>Fonte: Nature (2026) - Fig. 1b</figcaption></figure><figure><img src="img/colega_fig1a.png" alt="Figura 1a"><figcaption>Fonte: Nature (2026) - Fig. 1a</figcaption></figure></div><div class="colega-bottom"><ul><li>Cada C→U é um carimbo de ribossomo.</li><li>O EPR é o equivalente ao Ribo-seq</li></ul></div></section>
+<section id="slide-colega2" class="slide colega "><h2 class="slide-title">Validação em neurônios</h2><div class="colega-split"><figure><img src="img/colega_fig1cd.png" alt="Figura 1c–d"><figcaption>Fonte: Nature (2026) - Fig. 1c–d</figcaption></figure><div class="colega-copy"><ul><li><strong>Sistema induzido:</strong> Tet-on</li><li><strong>Sem toxicidade:</strong> os DEGs não enriquecem "response to stress" e a viabilidade se mantém em 72 h.</li></ul></div></div></section>
+<section id="slide-colega3" class="slide colega "><h2 class="slide-title">Validação em neurônios</h2><h3>Qual a melhor versão?</h3><div class="colega-wide"><figure><img src="img/colega_fig1j.png" alt="Figura 1j"><figcaption>Fonte: Nature (2026) - Fig. 1j</figcaption></figure></div></section>
+<section id="slide-colega4" class="slide colega "><h2 class="slide-title">Validação em neurônios</h2><div class="colega-wide"><figure><img src="img/colega_fig1efg.png" alt="Figura 1e–g"><figcaption>Fonte: Nature (2026) - Fig. 1e–g</figcaption></figure></div></section>
+<section id="slide-colega5" class="slide colega "><h2 class="slide-title">Sensibilidade à dinâmica</h2><div class="colega-split"><figure><img src="img/colega_fig2ab.png" alt="Figura 2a–b"><figcaption>Fonte: Nature (2026) - Fig. 2a–b</figcaption></figure><div class="colega-copy"><ul><li>Estímulo com BDNF por 15 e 60 min.</li><li><i>Camk2a</i>, alvo conhecido, aumenta a edição.</li><li>878 genes mudam o EPR (94% para <strong>cima</strong>).</li></ul></div></div></section>
+<section id="slide-colega6" class="slide colega "><h2 class="slide-title">Sensibilidade à dinâmica</h2><div class="colega-split reverse"><figure><img src="img/colega_fig2c.png" alt="Figura 2c"><figcaption>Fonte: Nature (2026) - Fig. 2c</figcaption></figure><div class="colega-copy"><ul><li>86% têm RNA quase constante.</li><li>O sinal é tradução, não transcrição.</li></ul></div></div></section>
+<section id="slide-colega7" class="slide colega "><h2 class="slide-title">Sensibilidade à dinâmica</h2><div class="colega-wide"><figure><img src="img/colega_fig2def.png" alt="Figura 2d–f"><figcaption>Fonte: Nature (2026) - Fig. 2d–f</figcaption></figure></div></section>
+<section id="slide-colega8" class="slide colega "><h2 class="slide-title">Perfil <i>in vivo</i> em célula única</h2><div class="colega-split"><figure><img src="img/colega_fig3a.png" alt="Figura 3a"><figcaption>Fonte: Nature (2026) - Fig. 3a</figcaption></figure><div class="colega-copy"><ul><li>Injeção de AAV constitutivo (EF1A-RPS2-STAMP) no hipocampo de camundongos (P25)</li><li>Algoritmo MARINE: identifica edições C-para-U <i>de novo</i> em nível de célula única</li></ul></div></div></section>
+<section id="slide-colega9" class="slide colega "><h2 class="slide-title">Perfil <i>in vivo</i> em célula única</h2><div class="colega-split"><figure><img src="img/colega_fig3fgh.png" alt="Figura 3f–h"><figcaption>Fonte: Nature (2026) - Fig. 3f–h</figcaption></figure><div class="colega-copy"><p>RNA ≠ tradução</p></div></div></section>
+<section id="slide-colega10" class="slide colega estados-traducionais">
+    <h2 class="slide-title">Estados traducionais</h2>
+    <div class="estados-pair">
+        <figure><img src="img/fig4a.png" alt="Distribuição de EPR por réplica de CA3"><figcaption>Fonte: Nature (2026) - Fig. 4a</figcaption></figure>
+        <figure><img src="img/fig4b.png" alt="Distribuição combinada de EPR"><figcaption>Fonte: Nature (2026) - Fig. 4b</figcaption></figure>
+    </div>
+</section>
+<section id="slide-colega11" class="slide colega estados-traducionais">
+    <h2 class="slide-title">Estados traducionais</h2>
+    <h3 class="estados-subtitle">Bimodalidade da Tradução Neuronal</h3>
+    <div class="estados-wide">
+        <figure><img src="img/fig4c.png" alt="Gráficos de violino dos estados traducionais Low e High"><figcaption>Fonte: Nature (2026) - Fig. 4c</figcaption></figure>
+    </div>
+</section>
+<section id="slide-res1" class="slide">
+        <h2 class="slide-title" style="margin-bottom: 50px;">O grande salto: Ribo-STAMP + Leitura Longa</h2>
+        
+        <div class="content-layout" style="align-items: stretch; gap: 40px; max-width: 1200px; width: 100%;">
+            
+            <!-- Bloco 1: Ribo-STAMP -->
+            <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-start; position: relative;">
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 20px; color: var(--ink-navy); position: relative; z-index: 2;">
+                    Ribo-STAMP
+                </h3>
+                <ul class="conclusion-list" style="margin: 0; font-size: 1.15rem; position: relative; z-index: 2;">
+                    <li>Mapeia a tradução em <strong>células únicas</strong>.</li>
+                    <li>Identifica estados de <strong>alta e baixa tradução</strong> no hipocampo.</li>
+                </ul>
+                
+                <!-- Imagem solta abaixo do texto Ribo-STAMP -->
+                <div class="imagem-solta-ribostamp"></div>
+            </div>
+
+            <!-- Bloco 2: scRNA-seq -->
+            <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-start; position: relative;">
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 20px; color: var(--burgundy); position: relative; z-index: 2;">
+                    scRNA-seq (Long-read)
+                </h3>
+                <ul class="conclusion-list" style="margin: 0; font-size: 1.15rem; position: relative; z-index: 2;">
+                    <li>Permite ver <strong>quais isoformas</strong> específicas estão sendo traduzidas em proteínas.</li>
+                </ul>
+
+                <!-- Imagem solta na lateral direita do texto Long-read -->
+                <div class="imagem-solta-longread"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Slide 2 (Partie 3) -->
+    <section id="slide-res2" class="slide" style="padding: 78px 55px 30px;">
+        <div class="content-layout" style="gap: 20px; align-items: stretch;">
+            <!-- Texte et figure 5b à gauche -->
+            <div class="text-box" style="flex: 1.43; min-width: 0; display: flex; flex-direction: column;">
+                <h2 class="slide-title" style="font-size: clamp(1.5rem, 2.7vw, 2.2rem); margin-bottom: 18px; padding: 10px 24px; align-self: flex-start;">Comparando os pares de isoformas</h2>
+                <ul class="conclusion-list" style="display: block; font-size: clamp(0.85rem, 1.45vw, 1.1rem); line-height: 1.45; margin: 10px 0 30px 20px;">
+                    <li><strong>Nível de RNA:</strong> Alta correlação.</li>
+                    <li><strong>Nível da tradução:</strong> Correlação variável, sendo que <span style="color: var(--burgundy); font-weight: bold;">37% dos pares de isoformas</span> apresentam correlação ≤ 0.</li>
+                    <li><strong>O papel dos íntrons retidos:</strong> Muitas dessas isoformas mantêm íntrons e não são traduzidas.</li>
+                </ul>
+                <div style="display: flex; flex-direction: column; align-items: flex-start; width: 100%; margin-top: auto;">
+                    <img src="img/fig5b.png" alt="Figura 5b" class="graph-img" style="width: 100%; height: auto; max-height: 28vh; object-fit: contain; padding: 4px;">
+                    <span class="source" style="margin-top: 8px;">Fonte: Nature (2026) - Fig. 5b</span>
+                </div>
+            </div>
+
+            <!-- Figure 5a à droite -->
+            <div class="image-box" style="flex: 1; min-width: 0; justify-content: flex-end; padding-top: 24px;">
+                <img src="img/fig5a.png" alt="Figura 5a" class="graph-img" style="width: 100%; height: auto; max-height: 68vh; object-fit: contain; padding: 4px;">
+                <span class="source" style="margin-top: 8px;">Fonte: Nature (2026) - Fig. 5a</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3 (Partie 3) -->
+    <section id="slide-res3" class="slide" style="padding: 72px 48px 22px;">
+        <h2 class="slide-title" style="font-size: clamp(1.25rem, 2.2vw, 2rem); padding: 6px 24px; margin-bottom: 10px; text-align: center;">Características das isoformas mais traduzidas em neurônios</h2>
+        <div class="content-layout" style="display: grid; grid-template-columns: 0.85fr 1.35fr; gap: 20px; align-items: stretch; flex: 1; min-height: 0;">
+            <div style="display: flex; flex-direction: column; min-width: 0; min-height: 0; border-right: 1px solid var(--light-gray); padding-right: 18px;">
+                <h3 style="color: var(--burgundy); font-size: 1.15rem; margin-bottom: 4px;">Características estruturais</h3>
+                <p style="font-size: 1rem; line-height: 1.3; margin-bottom: 8px;">Maior comprimento da região <strong>3′ UTR</strong> e mais sítios de ligação a <strong>nELAVL</strong> em determinados tipos neuronais.</p>
+                <figure style="flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0,1fr) auto; justify-items: center; align-items: center;">
+                    <img src="img/fig5c.png" alt="Figura 5c" class="graph-img" style="width: 100%; height: 100%; object-fit: contain; background: transparent; box-shadow: none; padding: 0;">
+                    <figcaption class="source" style="margin-top: 4px;">Fonte: Nature (2026) - Fig. 5c</figcaption>
+                </figure>
+            </div>
+            <div style="display: grid; grid-template-rows: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 10px; min-width: 0; min-height: 0;">
+                <div style="display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 12px; align-items: center; min-height: 0;">
+                    <div>
+                        <h3 style="color: var(--burgundy); font-size: 1.15rem; margin-bottom: 5px;">Enriquecimento funcional</h3>
+                        <p style="font-size: 1rem; line-height: 1.3;">Genes associados a <strong>funções sinápticas</strong>, como organização e comunicação sináptica.</p>
+                    </div>
+                    <figure style="height: 100%; min-height: 0; display: grid; grid-template-rows: minmax(0,1fr) auto; justify-items: center;">
+                        <img src="img/fig5d.png" alt="Figura 5d" class="graph-img" style="width: 100%; height: 100%; object-fit: contain; background: transparent; box-shadow: none; padding: 0;">
+                        <figcaption class="source" style="margin-top: 3px;">Fonte: Nature (2026) - Fig. 5d</figcaption>
+                    </figure>
+                </div>
+                <div style="display: grid; grid-template-columns: 0.55fr 1.45fr; gap: 12px; align-items: center; min-height: 0;">
+                    <div>
+                        <h3 style="color: var(--burgundy); font-size: 1.15rem; margin-bottom: 5px;">Exemplo: <i>Cadm3-202</i></h3>
+                        <p style="font-size: 1rem; line-height: 1.3;">Maior tradução em relação à <i>Cadm3-201</i>, apesar dos níveis semelhantes de RNA. Éxon exclusivo e sítios de ligação a <strong>nELAVL</strong>.</p>
+                    </div>
+                    <figure style="height: 100%; min-height: 0; display: grid; grid-template-rows: minmax(0,1fr) auto; justify-items: center;">
+                        <img src="img/fig5f.png" alt="Figuras 5e e 5f" class="graph-img" style="width: 100%; height: 100%; object-fit: contain; background: transparent; box-shadow: none; padding: 0;">
+                        <figcaption class="source" style="margin-top: 3px;">Fonte: Nature (2026) - Fig. 5e–f</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4 (Partie 3) -->
+    <section id="slide-res4" class="slide" style="padding: 76px 48px 32px;">
+        <h2 class="slide-title" style="font-size: clamp(1.35rem, 2.5vw, 2.2rem); margin-bottom: 12px; text-align: center; padding: 10px 26px;">Tradução diferencial de isoformas entre tipos celulares</h2>
+        <div style="text-align:center; margin-bottom: 18px;">
+            <strong style="color:var(--burgundy); font-size:1.35rem;">17 transcritos de oito genes</strong>
+            <p style="font-size:1rem; margin-top:4px;">Padrões discordantes de tradução entre tipos celulares.</p>
+        </div>
+        <div style="display:grid; grid-template-columns: 46fr 54fr; gap:22px; width:100%; max-width:1500px; min-height:0; align-items:start;">
+            <div style="display:grid; grid-template-columns: 57fr 43fr; gap:16px; min-width:0; padding-right:18px; border-right:1px solid var(--light-gray);">
+                <div style="min-width:0; text-align:center;">
+                    <h3 style="color:var(--burgundy); font-size:1.1rem; margin-bottom:10px;">Discordância</h3>
+                    <img src="img/fig5k.png" alt="Figura 5k: transcritos discordantes" class="graph-img" style="display:block; width:100%; height: min(35vh, 340px); object-fit:contain; padding:4px; box-shadow:none;">
+                    <div class="source" style="margin-top:6px;">Fonte: Nature (2026) - Fig. 5k</div>
+                    <p style="font-size:0.95rem; line-height:1.35; margin-top:12px;">Discordância entre abundância de RNA e EditsC.</p>
+                </div>
+                <div style="min-width:0; text-align:center;">
+                    <h3 style="color:var(--burgundy); font-size:1.1rem; margin-bottom:10px;">Biotipos</h3>
+                    <img src="img/fig5l.png" alt="Figura 5l: biotipos dos transcritos" class="graph-img" style="display:block; width:100%; height:min(35vh, 340px); object-fit:contain; padding:4px; box-shadow:none;">
+                    <div class="source" style="margin-top:6px;">Fonte: Nature (2026) - Fig. 5l</div>
+                    <p style="font-size:0.95rem; line-height:1.35; margin-top:12px;"><strong>Astrócitos:</strong> predomínio de isoformas codificadoras.<br><strong>Oligodendrócitos:</strong> predomínio de isoformas com retenção de íntrons.</p>
+                </div>
+            </div>
+            <div style="min-width:0; text-align:center;">
+                <h3 style="color:var(--burgundy); font-size:1.1rem; margin-bottom:10px;">Exemplo: <i>Rasal2</i></h3>
+                <img src="img/fig5m.png" alt="Figura 5m: isoformas Rasal2-201 e Rasal2-206" class="graph-img" style="display:block; width:100%; height:min(35vh, 340px); object-fit:contain; padding:4px; box-shadow:none;">
+                <div class="source" style="margin-top:6px;">Fonte: Nature (2026) - Fig. 5m</div>
+                <p style="font-size:1rem; line-height:1.5; margin-top:12px;"><strong><i>Rasal2-201</i>:</strong> maior EditsC nos astrócitos.<br><strong><i>Rasal2-206</i>:</strong> maior EditsC nos oligodendrócitos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 5 (Partie 3) -->
+    <section id="slide-res5" class="slide" style="padding: 76px 65px 42px; gap: clamp(12px, 3vh, 30px);">
+        <h2 class="slide-title" style="font-size: clamp(1.35rem, 2.5vw, 2.2rem); margin: 0; text-align: center; padding: 10px 26px;">CA1 e CA3: semelhanças morfológicas, diferenças traducionais</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 60px); align-items: center; width: 100%; max-width: 1300px; min-height: 0;">
+            <figure style="min-width: 0; text-align: center;">
+                <img src="img/fig6a.png" alt="Circuito trissináptico do hipocampo: CA1, CA3 e giro denteado" class="graph-img" style="display: block; width: 100%; max-height: 48vh; object-fit: contain; padding: 12px; box-shadow: none;">
+                <figcaption class="source" style="margin-top: 8px;">Fonte: Nature (2026) - Fig. 6a</figcaption>
+            </figure>
+            <div style="display: grid; gap: clamp(10px, 2.4vh, 24px); min-width: 0;">
+                <div>
+                    <h3 style="color: var(--burgundy); font-size: clamp(1rem, 1.5vw, 1.3rem); margin-bottom: 4px;">Localização</h3>
+                    <p style="font-size: clamp(0.9rem, 1.3vw, 1.15rem); line-height: 1.4;">Circuito trissináptico do hipocampo.</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--burgundy); font-size: clamp(1rem, 1.5vw, 1.3rem); margin-bottom: 4px;">Semelhança</h3>
+                    <p style="font-size: clamp(0.9rem, 1.3vw, 1.15rem); line-height: 1.4;">Neurônios excitatórios de morfologia semelhante.</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--burgundy); font-size: clamp(1rem, 1.5vw, 1.3rem); margin-bottom: 4px;">Diferenças funcionais</h3>
+                    <p style="font-size: clamp(0.9rem, 1.3vw, 1.15rem); line-height: 1.4;">Dinâmica da atividade neuronal, aprendizagem e memória.</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--burgundy); font-size: clamp(1rem, 1.5vw, 1.3rem); margin-bottom: 4px;">Lacuna científica</h3>
+                    <p style="font-size: clamp(0.9rem, 1.3vw, 1.15rem); line-height: 1.4;">Diferenças traducionais pouco exploradas em escala genômica.</p>
+                </div>
+            </div>
+        </div>
+        <p style="color: var(--burgundy); font-size: clamp(1rem, 1.65vw, 1.45rem); font-weight: 600; text-align: center; margin: 0;">CA1 e CA3 apresentam a mesma atividade traducional basal?</p>
+    </section>
+
+    <!-- Slide 6 (Partie 3) -->
+    <section id="slide-res6" class="slide" style="padding: 76px 55px 44px; gap: clamp(8px, 2vh, 20px);">
+        <h2 class="slide-title" style="font-size: clamp(1.3rem, 2.5vw, 2.2rem); margin: 0; text-align: center; padding: 10px 24px;">CA3 apresenta maior atividade traducional basal que CA1</h2>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; width:100%; max-width:1300px; gap:24px; min-height:0; align-items:stretch;">
+            <div style="display:grid; grid-template-rows:auto auto 1fr auto; gap:8px; min-width:0; border-right:1px solid #ccc6be; padding-right:24px;">
+                <h3 style="color:var(--burgundy);font-size:clamp(1rem,1.6vw,1.35rem);text-align:center;">Análises da atividade traducional</h3>
+                <ul style="padding-left:20px;font-size:clamp(.85rem,1.3vw,1.1rem);line-height:1.4;">
+                    <li><strong>Ribo-STAMP:</strong> maior EPR em CA3.</li>
+                    <li><strong>RIBOmap/STARmap:</strong> maior eficiência relativa de tradução (RTE) em CA3.</li>
+                </ul>
+                <div style="display:flex;align-items:center;justify-content:center;min-height:0;"><img src="img/fig6bc.png" alt="Comparação de EPR e RTE entre CA1 e CA3" class="graph-img" style="width:auto;max-width:100%;height:clamp(120px,36vh,360px);object-fit:contain;box-shadow:none;"></div>
+                <span class="source" style="text-align:center;">Fonte: Nature (2026) - Fig. 6b–c</span>
+            </div>
+            <div style="display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;min-width:0;">
+                <h3 style="color:var(--burgundy);font-size:clamp(1rem,1.6vw,1.35rem);text-align:center;">Validação experimental</h3>
+                <ul style="padding-left:20px;font-size:clamp(.85rem,1.3vw,1.1rem);line-height:1.4;">
+                    <li>Marcação de proteínas recém-sintetizadas com <strong>AHA</strong>.</li>
+                    <li>Intensidade de fluorescência significativamente maior em CA3.</li>
+                </ul>
+                <div style="display:flex;align-items:center;justify-content:center;min-height:0;"><img src="img/fig6de.png" alt="Marcação metabólica com AHA e quantificação da fluorescência" class="graph-img" style="width:auto;max-width:100%;height:clamp(120px,36vh,360px);object-fit:contain;box-shadow:none;"></div>
+                <span class="source" style="text-align:center;">Fonte: Nature (2026) - Fig. 6d–e</span>
+            </div>
+        </div>
+        <p style="color:var(--burgundy);font-size:clamp(1rem,1.65vw,1.45rem);font-weight:600;text-align:center;margin:0;">Maior síntese proteica basal em CA3.</p>
+    </section>
+
+    <!-- Slide 7 (Partie 3) -->
+    <section id="slide-res7" class="slide" style="padding:76px 55px 28px;gap:clamp(5px,1vh,10px);">
+        <h2 class="slide-title" style="font-size:clamp(1.25rem,2.4vw,2.1rem);margin:0;padding:7px 24px;text-align:center;flex-shrink:0;">Enriquecimento da maquinaria de tradução em CA3</h2>
+        <div style="display:grid;grid-template-rows:minmax(0,1.65fr) minmax(0,1fr);gap:8px;width:100%;max-width:1400px;flex:1;min-height:0;">
+            <div style="display:grid;grid-template-columns:1.12fr 1fr;gap:18px;min-height:0;">
+                <div style="display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:4px;min-height:0;min-width:0;border-right:1px solid #ccc6be;padding-right:18px;">
+                    <h3 style="color:var(--burgundy);font-size:clamp(.95rem,1.45vw,1.25rem);">Tradução diferencial e enriquecimento funcional</h3>
+                    <ul style="padding-left:18px;font-size:clamp(.8rem,1.2vw,1rem);line-height:1.3;margin:0;">
+                        <li>Maior EPR: <strong>150 genes em CA3</strong> contra 34 em CA1.</li>
+                        <li>Enriquecimento de genes associados à maquinaria de tradução.</li>
+                    </ul>
+                    <div style="min-height:0;display:flex;justify-content:center;align-items:center;"><img src="img/fig6fg.png" alt="EPR diferencial e enriquecimento funcional" class="graph-img" style="width:100%;height:100%;object-fit:contain;box-shadow:none;background:transparent;"></div>
+                    <span class="source" style="text-align:center;margin:0;">Fonte: Nature (2026) - Fig. 6f–g</span>
+                </div>
+                <div style="display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:4px;min-height:0;min-width:0;">
+                    <h3 style="color:var(--burgundy);font-size:clamp(.95rem,1.45vw,1.25rem);">Componentes da maquinaria de tradução</h3>
+                    <ul style="padding-left:18px;font-size:clamp(.8rem,1.2vw,1rem);line-height:1.3;margin:0;">
+                        <li>Proteínas ribossomais: <strong>RPL6 e RPS7</strong>.</li>
+                        <li>Fatores de tradução: <strong>eIF4H e eEF2</strong>.</li>
+                    </ul>
+                    <div style="min-height:0;display:flex;justify-content:center;align-items:center;"><img src="img/fig6hi.png" alt="EPR de proteínas ribossomais e fatores de tradução" class="graph-img" style="width:100%;height:100%;object-fit:contain;box-shadow:none;background:transparent;"></div>
+                    <span class="source" style="text-align:center;margin:0;">Fonte: Nature (2026) - Fig. 6h–i</span>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:24% minmax(0,1fr);gap:16px;border-top:1px solid #ccc6be;padding-top:8px;padding-right:45px;min-height:0;">
+                <div style="align-self:center;">
+                    <h3 style="color:var(--burgundy);font-size:clamp(.95rem,1.45vw,1.25rem);margin-bottom:6px;">Validação por imuno-histoquímica</h3>
+                    <p style="font-size:clamp(.8rem,1.2vw,1rem);line-height:1.4;">Maior abundância das quatro proteínas em CA3.</p>
+                </div>
+                <div style="display:grid;grid-template-rows:minmax(0,1fr) auto;gap:4px;min-height:0;min-width:0;">
+                    <div style="min-height:0;display:flex;justify-content:center;align-items:center;"><img src="img/fig6jk.png" alt="Imuno-histoquímica e quantificação de RPL6, RPS7, eIF4H e eEF2" class="graph-img" style="width:100%;height:100%;object-fit:contain;box-shadow:none;background:transparent;"></div>
+                    <span class="source" style="text-align:center;margin:0;">Fonte: Nature (2026) - Fig. 6j–k</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 8 (Partie 3) -->
+    <section id="slide-res8" class="slide" style="padding:clamp(88px,13vh,110px) 55px 22px;gap:clamp(8px,1.8vh,20px);justify-content:center;box-sizing:border-box;">
+        <h2 class="slide-title" style="font-size:clamp(1.4rem,2.7vw,2.4rem);margin:0;padding:10px 24px;text-align:center;">Discussão, limitações e perspectivas</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:1300px;align-items:stretch;">
+            <div style="padding:0 clamp(12px,2vw,28px);border-right:1px solid #ccc6be;">
+                <div style="display:flex;justify-content:center;margin-bottom:8px;color:var(--burgundy);"><svg aria-hidden="true" viewBox="0 0 48 48" style="width:clamp(42px,5vw,70px);height:auto;border:1px solid currentColor;border-radius:50%;padding:8px;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 34V10M10 34H35M15 27L22 18L28 23L36 11"/></svg></div>
+                <h3 style="color:var(--burgundy);font-size:clamp(1rem,1.55vw,1.35rem);text-align:center;margin-bottom:10px;">Principais contribuições</h3>
+                <ul style="padding-left:20px;font-size:clamp(.85rem,1.35vw,1.15rem);line-height:1.4;display:grid;gap:8px;"><li>Tradução específica de isoformas e de tipos celulares.</li><li>Dissociação entre abundância de RNA e atividade traducional.</li><li>Maior atividade traducional basal em CA3.</li></ul>
+            </div>
+            <div style="padding:0 clamp(12px,2vw,28px);border-right:1px solid #ccc6be;">
+                <div style="display:flex;justify-content:center;margin-bottom:8px;color:var(--burgundy);"><svg aria-hidden="true" viewBox="0 0 48 48" style="width:clamp(42px,5vw,70px);height:auto;border:1px solid currentColor;border-radius:50%;padding:8px;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8L40 37H8Z M24 18V27M24 32V33"/></svg></div>
+                <h3 style="color:var(--burgundy);font-size:clamp(1rem,1.55vw,1.35rem);text-align:center;margin-bottom:10px;">Limitações do Ribo-STAMP</h3>
+                <ul style="padding-left:20px;font-size:clamp(.85rem,1.35vw,1.15rem);line-height:1.4;display:grid;gap:8px;"><li>Dependência da profundidade de sequenciamento.</li><li>Dependência da eficiência de edição do RNA.</li></ul>
+            </div>
+            <div style="padding:0 clamp(12px,2vw,28px);">
+                <div style="display:flex;justify-content:center;margin-bottom:8px;color:var(--burgundy);"><svg aria-hidden="true" viewBox="0 0 48 48" style="width:clamp(42px,5vw,70px);height:auto;border:1px solid currentColor;border-radius:50%;padding:8px;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="25" r="15"/><circle cx="23" cy="25" r="8"/><path d="M23 25L39 9M32 9H39V16"/></svg></div>
+                <h3 style="color:var(--burgundy);font-size:clamp(1rem,1.55vw,1.35rem);text-align:center;margin-bottom:10px;">Perspectivas</h3>
+                <ul style="padding-left:20px;font-size:clamp(.85rem,1.35vw,1.15rem);line-height:1.4;display:grid;gap:8px;"><li>Aprimoramento do sequenciamento de leituras longas.</li><li>Desenvolvimento de editores de RNA mais eficientes e específicos.</li><li>Investigação da tradução na fisiologia e nas doenças neurológicas.</li></ul>
+            </div>
+        </div>
+        <div style="width:90%;max-width:1100px;border-top:1px solid #ccc6be;padding-top:clamp(8px,1.4vh,16px);text-align:center;">
+            <h3 style="color:var(--burgundy);font-size:clamp(1.1rem,1.8vw,1.5rem);margin-bottom:10px;">Conclusão</h3>
+            <p style="font-size:clamp(1rem,1.55vw,1.35rem);line-height:1.5;">O Ribo-STAMP amplia a compreensão da regulação da expressão gênica no cérebro, permitindo investigar a tradução com <strong>resolução de isoformas e de células individuais.</strong></p>
+            <p class="source" style="margin-top:8px;">Sison et al. — Nature (2026)</p>
+        </div>
+    </section>
+
+    <!-- SLIDE FINAL -->
+    <section id="slide-fin" class="slide">
+        <div class="chat-container">
+            <div class="chat-bubble bubble-left">
+                <p>Perguntas?</p>
+            </div>
+            <div class="chat-bubble bubble-right">
+                <p>Por melhor que sim... não.</p>
+            </div>
+            <div class="chat-final">
+                <h2>Obrigado pela atenção!</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- Le bouton flottant -->
+    <button class="floating-next-btn" id="next-btn" onclick="handleNextBtn()" title="Próximo Slide">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
